@@ -2,6 +2,8 @@
 
 로렌 영어공부방의 초등 맞춤형 영어 뉴스레터 **FUNENGLISH Kids English News**를 스마트폰(카카오톡 인앱 브라우저 포함)에서 바로 읽고 들을 수 있는 정적 웹앱입니다.
 
+**배포 주소**: <https://funenglish-news-family-bookplay.vercel.app/>
+
 - **호수 선택**: 상단 드롭다운에서 최신 호와 지난 호를 오갈 수 있습니다. (최신 호가 기본으로 열립니다)
 - **Level 1 · Level 2 · Level 3 탭**: 네이비(Level 1) · 틸(Level 2) · 버건디(Level 3) 브랜드 컬러
   - 지문 카드를 탭하면 해당 레벨의 원어민 음원(MP3)이 재생/일시정지되고, 진행 바와 속도(0.85x · 1.0x · 1.15x)를 조절할 수 있습니다.
@@ -44,3 +46,5 @@ python3 -m http.server 8080
 
 - GitHub: <https://github.com/laurenKIM1221/funenglish-news>
 - Vercel 팀 `family-bookplay` · 프로젝트 `funenglish-news` (정적 사이트, 빌드 명령 없음)
+- 프로덕션 주소: <https://funenglish-news-family-bookplay.vercel.app/> (Vercel Authentication 꺼 둠 — 링크를 받은 누구나 로그인 없이 열람)
+- GitHub `main`에 push하면 자동으로 프로덕션 재배포됩니다.
