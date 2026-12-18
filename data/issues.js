@@ -258,11 +258,3 @@ window.FUNENGLISH_ISSUES = [
     }
   }
 ];
-
-/* TEMP TEST (will be removed right after verification): a second issue to verify multi-issue switching */
-window.FUNENGLISH_ISSUES.push(Object.assign({}, window.FUNENGLISH_ISSUES[0], {
-  id: "no02-temp-test", no: 2,
-  label: "제2호 · 2026.12.25 테스트 호 (임시)",
-  heroSub: "2026년 12월 25일 금요일 · 제2호 테스트(임시)",
-  footer: "제2호(임시) · 2026.12.25"
-}));
