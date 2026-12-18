@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FUNENGLISH Kids English News</title>
+  <meta name="description" content="FUNENGLISH 초등 맞춤형 영어 뉴스레터 — LEVEL 1·2·3 세 가지 수준으로 읽는 오늘의 영어 뉴스. 지문 음원, 핵심 단어, Check Reading 퀴즈, 우리말 해석, Teacher &amp; Study Guide.">
+  <meta name="theme-color" content="#16324F">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-title" content="FUNENGLISH">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preload" href="assets/fonts/Poppins-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="hero-eyebrow"><span class="hero-brand">FUNENGLISH</span> · 초등 맞춤형 영어 뉴스레터</p>
+        <h1 class="hero-title">Kids English News</h1>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <p class="hero-sub" id="heroSub">2026년 12월 18일 금요일 · 동지(Winter Solstice) 특집</p>
+        <p class="hero-tagline" id="heroTagline">LEVEL 1 · 2 · 3 세 가지 수준으로 읽는 오늘의 뉴스</p>
+
+        <div class="issue-picker">
+          <label class="issue-label" for="issueSelect">호수 선택</label>
+          <div class="select-wrap">
+            <select id="issueSelect" aria-label="호수 선택"></select>
+            <svg class="select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <figure class="cover" id="cover">
+      <div class="cover-frame">
+        <picture>
+          <source id="coverSourceWebp" type="image/webp">
+          <source id="coverSourceJpg" type="image/jpeg">
+          <img id="coverImg" width="960" height="540" decoding="async" fetchpriority="high" alt="">
+        </picture>
+      </div>
+      <figcaption id="coverCaption"></figcaption>
+    </figure>
+
+    <nav class="tabbar" id="tabbar" aria-label="학습 탭">
+      <div class="tabbar-inner" id="tabsInner"></div>
+    </nav>
+
+    <main class="panels" id="panels">
+      <noscript><p class="empty">이 페이지를 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+    </main>
+
+    <footer class="footer">
+      <span id="footerLeft">FUNENGLISH · 데일리 키즈 잉글리시 뉴스레터</span>
+      <span id="footerRight">제1호 · 2026.12.18</span>
+    </footer>
+  </div>
+
+  <script src="data/issues.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
