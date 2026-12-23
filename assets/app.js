@@ -1,9 +1,13 @@
 /* =====================================================================
    FUNENGLISH Kids English News — app logic
    - data/issues.js 의 FUNENGLISH_ISSUES 배열을 읽어 화면을 그립니다.
-   - 탭: Level 1 · Level 2 · Level 3 · Guide
+   - 탭: Level 1 · Level 2 · Level 3 · (이슈에 있으면) Proverb / Guide
    - 지문 카드 탭(또는 ▶ 버튼) → 해당 레벨 MP3 재생/일시정지
-   - 진행 바 + 속도(0.85x · 1.0x · 1.15x) + Check Reading 즉시 채점
+   - 진행 바 + 속도(0.85x · 1.0x · 1.15x)
+   - 핵심 단어 표(POS 품사 칼럼 · Example Sentences)
+   - Read & Write(따라 쓰기) · Think & Write(3줄 쓰기)
+   - Reading Comprehension 즉시 채점(선택형 · 단답형)
+   - Lauren's Proverb Corner
    ===================================================================== */
 (function () {
   'use strict';
@@ -15,7 +19,7 @@
   var ICON = {
     play: '<svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .5.5.8.9.5l10.4-6.8c.4-.2.4-.8 0-1L8.9 4.7c-.4-.3-.9 0-.9.5z" fill="currentColor"/></svg>',
     pause: '<svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="4.8" width="4.2" height="14.4" rx="1.3" fill="currentColor"/><rect x="13.6" y="4.8" width="4.2" height="14.4" rx="1.3" fill="currentColor"/></svg>',
-    speaker: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.4h3.4L11.5 5v14l-4.6-4.4H3.5z" fill="currentColor"/><path d="M15 8.6a5.2 5.2 0 0 1 0 6.8M17.6 6a8.8 8.8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    speaker: '<svg class="icon-speak" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.4h3.4L11.5 5v14l-4.6-4.4H3.5z" fill="currentColor"/><path d="M15 8.6a5.2 5.2 0 0 1 0 6.8M17.6 6a8.8 8.8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     chevron: '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
@@ -30,9 +34,9 @@
         '<path d="M183 146 L341 146"/>' +
         '<path d="M182 154 L345 167"/>' +
       '</g>' +
-      '<circle cx="430" cy="146" r="88" fill="#E4EFF9" stroke="#16324F" stroke-width="3.5"/>' +
-      '<line x1="349.3" y1="110.9" x2="510.7" y2="181.1" stroke="#6E98BF" stroke-width="1.6" stroke-dasharray="2 5"/>' +
-      '<line x1="476" y1="40" x2="384" y2="252" stroke="#2B4C6F" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round"/>' +
+      '<circle cx="430" cy="146" r="88" fill="#EFF6FF" stroke="#1D6FE2" stroke-width="3.5"/>' +
+      '<line x1="349.3" y1="110.9" x2="510.7" y2="181.1" stroke="#9DBFE6" stroke-width="1.6" stroke-dasharray="2 5"/>' +
+      '<line x1="476" y1="40" x2="384" y2="252" stroke="#1557B0" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round"/>' +
       '<text x="490" y="54" class="svg-deg">23.5°</text>' +
       '<text x="452" y="102" text-anchor="middle" class="svg-ns">North</text>' +
       '<text x="407" y="200" text-anchor="middle" class="svg-ns">South</text>' +
@@ -59,7 +63,9 @@
     issue: null,
     activeTab: null,
     speed: loadSpeed(),
-    audios: {}
+    audios: {},
+    wordEl: null,
+    wordBtn: null
   };
 
   /* ----------------------------------------------------------- helpers */
@@ -71,6 +77,16 @@
 
   function richText(s) {
     return esc(s).replace(/\[\[\s*\]\]/g, '<span class="blank" role="img" aria-label="빈칸"></span>');
+  }
+
+  /* Answers are compared without case, spaces or punctuation:
+     "9,900 won" == "9900won", "109.4 percent" == "109.4%" == "1094". */
+  function normText(s) {
+    return String(s == null ? '' : s)
+      .toLowerCase()
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201c\u201d]/g, '"')
+      .replace(/[^a-z0-9가-힣]+/g, '');
   }
 
   function fmtTime(sec) {
@@ -103,26 +119,47 @@
   /* ------------------------------------------------------------ markup */
   function buildTabs(issue) {
     var html = '';
+    var count = 0;
     issue.levels.forEach(function (lv) {
+      count++;
       html += '<button type="button" class="tab" data-tab="' + esc(lv.id) + '" data-accent="' + esc(lv.theme) + '" aria-pressed="false">' +
                 '<span class="tab-name">' + esc(lv.tab) + '</span>' +
-                '<span class="tab-sub">' + esc(lv.tabSub) + '</span>' +
+                '<span class="tab-sub">' + esc(lv.tabSub || '') + '</span>' +
               '</button>';
     });
+    if (issue.proverb) {
+      count++;
+      html += '<button type="button" class="tab" data-tab="proverb" data-accent="gold" aria-pressed="false">' +
+                '<span class="tab-name">Proverb</span>' +
+                '<span class="tab-sub">Lauren\'s Corner</span>' +
+              '</button>';
+    }
     if (issue.guide) {
-      html += '<button type="button" class="tab" data-tab="guide" data-accent="navy" aria-pressed="false">' +
+      count++;
+      html += '<button type="button" class="tab" data-tab="guide" data-accent="sky" aria-pressed="false">' +
                 '<span class="tab-name">Guide</span>' +
                 '<span class="tab-sub">Teacher</span>' +
               '</button>';
     }
     els.tabsInner.innerHTML = html;
+    els.tabsInner.style.gridTemplateColumns = 'repeat(' + Math.max(1, count) + ', 1fr)';
   }
 
-  function levelPanelHtml(level) {
-    var isLines = level.paragraphs.length >= 4 && level.paragraphs.every(function (p) { return p.length < 80; });
-    var paragraphs = level.paragraphs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+  function illustrationHtml(ill, cls) {
+    if (!ill) return '';
+    var sizes = '(max-width: 600px) calc(100vw - 72px), 460px';
+    return '<figure class="illust ' + (cls || '') + '">' +
+      '<picture>' +
+        '<source srcset="' + esc(ill.webpSmall) + ' 480w, ' + esc(ill.webp) + ' 960w" type="image/webp" sizes="' + sizes + '">' +
+        '<source srcset="' + esc(ill.jpgSmall) + ' 480w, ' + esc(ill.jpg) + ' 960w" type="image/jpeg" sizes="' + sizes + '">' +
+        '<img src="' + esc(ill.jpg) + '" loading="lazy" decoding="async" alt="' + esc(ill.alt || '') + '">' +
+      '</picture>' +
+      (ill.caption ? '<figcaption>' + esc(ill.caption) + '</figcaption>' : '') +
+    '</figure>';
+  }
 
-    var vocabCards = level.vocab.map(function (v) {
+  function vocabCardsHtml(level) {
+    return '<ul class="vocab-list">' + level.vocab.map(function (v) {
       return '<li class="vocab-card">' +
         '<div class="vocab-top">' +
           '<span class="vocab-word">' + esc(v.word) + '</span>' +
@@ -132,9 +169,63 @@
         '<p class="vocab-ex">' + esc(v.example) + '</p>' +
         (v.exampleKr ? '<p class="vocab-ex-kr">' + esc(v.exampleKr) + '</p>' : '') +
       '</li>';
+    }).join('') + '</ul>';
+  }
+
+  function vocabTableHtml(level) {
+    var rows = level.vocab.map(function (v) {
+      return '<tbody class="vocab-group">' +
+        '<tr class="vg-main">' +
+          '<td class="v-word">' +
+            '<span class="v-word-row">' +
+              '<span class="v-word-text">' + esc(v.word) + '</span>' +
+              (v.audio
+                ? '<button type="button" class="word-audio" data-role="wordAudio" data-src="' + esc(v.audio) + '" data-word="' + esc(v.word) + '" aria-label="' + esc(v.word) + ' 발음 듣기" aria-pressed="false">' + ICON.speaker + ICON.pause + '</button>'
+                : '') +
+            '</span>' +
+          '</td>' +
+          '<td class="v-ipa">' + esc(v.ipa) + '</td>' +
+          '<td class="v-pos">' + (v.pos ? '<span class="pos-chip">' + esc(v.pos) + '</span>' : '') + '</td>' +
+          '<td class="v-mean">' + esc(v.meaning) + '</td>' +
+        '</tr>' +
+        '<tr class="vg-ex">' +
+          '<td colspan="4">' +
+            '<span class="v-ex-label">Example Sentences</span>' +
+            '<p class="v-ex">' + esc(v.example) + '</p>' +
+            (v.exampleKr ? '<p class="v-ex-kr">' + esc(v.exampleKr) + '</p>' : '') +
+          '</td>' +
+        '</tr>' +
+      '</tbody>';
     }).join('');
 
-    var quizItems = level.quiz.map(function (q, qi) {
+    return '<div class="vocab-table-wrap">' +
+      '<table class="vocab-table">' +
+        '<thead><tr>' +
+          '<th scope="col" class="th-word">Word</th>' +
+          '<th scope="col" class="th-ipa">Pronunciation</th>' +
+          '<th scope="col" class="th-pos">POS</th>' +
+          '<th scope="col" class="th-mean">Meaning</th>' +
+        '</tr></thead>' +
+        rows +
+      '</table>' +
+    '</div>';
+  }
+
+  function quizItemsHtml(level) {
+    return level.quiz.map(function (q, qi) {
+      if (q.type === 'short') {
+        return '<li class="quiz-item is-short" data-qi="' + qi + '">' +
+          '<div class="quiz-q">' +
+            '<span class="q-badge" aria-hidden="true">Q' + (qi + 1) + '</span>' +
+            '<div class="q-text"><p class="q-prompt">' + richText(q.prompt) + '</p></div>' +
+          '</div>' +
+          '<div class="short-row">' +
+            '<input class="short-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="답을 써 보세요" aria-label="Q' + (qi + 1) + ' 답">' +
+            '<button type="button" class="short-check" data-role="checkShort">확인</button>' +
+          '</div>' +
+          '<div class="feedback" role="status" aria-live="polite" hidden></div>' +
+        '</li>';
+      }
       var optionsClass = q.type === 'choice' ? 'options' : (q.type === 'ox' ? 'options is-ox' : 'options is-two');
       var opts = q.options.map(function (label, oi) {
         var mark = q.type === 'choice' ? '<span class="opt-mark" aria-hidden="true">' + (oi + 1) + '</span>' : '';
@@ -156,6 +247,62 @@
         '<div class="feedback" role="status" aria-live="polite" hidden></div>' +
       '</li>';
     }).join('');
+  }
+
+  function writeBlockHtml(level) {
+    if (!level.trace || !level.trace.length) return '';
+    var items = level.trace.map(function (s, i) {
+      return '<li class="trace-item" data-ti="' + i + '" data-answer="' + esc(s) + '">' +
+        '<p class="trace-sentence">' + esc(s) + '</p>' +
+        '<div class="write-row">' +
+          '<input class="write-input" type="text" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="점선 문장을 따라 써 보세요" aria-label="따라 쓰기 ' + (i + 1) + '">' +
+          '<button type="button" class="write-check" data-role="checkWrite">확인</button>' +
+        '</div>' +
+        '<div class="feedback" role="status" aria-live="polite" hidden></div>' +
+      '</li>';
+    }).join('');
+    var free = '';
+    if (level.free) {
+      free = '<div class="free-write">' +
+        '<p class="free-sentence"><span class="free-tag">직접 써 보세요</span>' + esc(level.free) + '</p>' +
+        '<textarea class="ruled-box ruled-2" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="직접 써 보기" placeholder="직접 써 보세요"></textarea>' +
+      '</div>';
+    }
+    return '<section class="block write-block">' +
+      '<div class="card-block">' +
+        '<div class="card-bar is-gold">' +
+          '<h3 class="bar-title">따라 쓰기</h3>' +
+          '<span class="bar-en">Read &amp; Write</span>' +
+        '</div>' +
+        '<div class="card-body is-plain">' +
+          '<ol class="trace-list">' + items + '</ol>' + free +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function thinkBlockHtml(level) {
+    if (!level.think) return '';
+    return '<section class="block think-block">' +
+      '<div class="card-block">' +
+        '<div class="card-bar is-gold">' +
+          '<h3 class="bar-title">생각해 보기 · 영작</h3>' +
+          '<span class="bar-en">Think &amp; Write</span>' +
+        '</div>' +
+        '<div class="card-body is-tint">' +
+          '<p class="think-en">' + esc(level.think.en) + '</p>' +
+          '<p class="think-kr">' + esc(level.think.kr) + '</p>' +
+          '<textarea class="ruled-box ruled-3" rows="3" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Think and Write 답 쓰기" placeholder="Write your answer here"></textarea>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function levelPanelHtml(level) {
+    var isLines = level.paragraphs.length >= 4 && level.paragraphs.every(function (p) { return p.length < 80; });
+    var paragraphs = level.paragraphs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    var hasPos = level.vocab.some(function (v) { return !!v.pos; });
+    var vocabHtml = hasPos ? vocabTableHtml(level) : vocabCardsHtml(level);
 
     return '<section class="panel" id="panel-' + esc(level.id) + '" data-panel="' + esc(level.id) + '" data-accent="' + esc(level.theme) + '" aria-label="' + esc(level.badge) + '" hidden>' +
       '<div class="level-head">' +
@@ -173,6 +320,7 @@
           '<span class="story-label">Today\'s Story <em>카드를 탭해 들으세요</em></span>' +
           '<span class="listen-chip" aria-hidden="true">' + ICON.speaker + '<span class="chip-text">듣기</span><span class="eq"><i></i><i></i><i></i></span></span>' +
         '</div>' +
+        illustrationHtml(level.illustration, 'story-illust') +
         '<div class="story-body' + (isLines ? ' is-lines' : '') + '">' + paragraphs + '</div>' +
         '<div class="player">' +
           '<button type="button" class="play-btn" data-role="playBtn" aria-label="음원 재생">' + ICON.play + ICON.pause + '</button>' +
@@ -190,28 +338,6 @@
       '</section>' +
       '<audio data-audio="' + esc(level.id) + '" preload="metadata" src="' + esc(level.audio) + '"></audio>' +
 
-      '<section class="block vocab-block">' +
-        '<header class="block-head">' +
-          '<h3 class="block-title"><span class="bar" aria-hidden="true"></span>오늘의 핵심 단어</h3>' +
-          '<p class="block-sub">Main Story Vocabulary · 소리 내어 3번 읽기</p>' +
-        '</header>' +
-        '<ul class="vocab-list">' + vocabCards + '</ul>' +
-      '</section>' +
-
-      '<section class="block quiz-block">' +
-        '<header class="block-head">' +
-          '<h3 class="block-title"><span class="bar" aria-hidden="true"></span>Check Reading</h3>' +
-          '<p class="block-sub">내용 확인 퀴즈 · 보기를 누르면 바로 채점돼요</p>' +
-          '<span class="score-chip" data-role="score" aria-live="polite">0/' + level.quiz.length + '점</span>' +
-        '</header>' +
-        '<ol class="quiz-list">' + quizItems + '</ol>' +
-        '<div class="quiz-result" data-role="result" hidden>' +
-          '<p class="result-score" data-role="resultScore"></p>' +
-          '<p class="result-msg" data-role="resultMsg"></p>' +
-          '<button type="button" class="retry-btn" data-role="retry">다시 풀기</button>' +
-        '</div>' +
-      '</section>' +
-
       '<section class="translation">' +
         '<button type="button" class="trans-toggle" aria-expanded="false" aria-controls="trans-' + esc(level.id) + '">' +
           '<span class="trans-emoji" aria-hidden="true">📖</span>' +
@@ -220,9 +346,101 @@
         '</button>' +
         '<div class="trans-body" id="trans-' + esc(level.id) + '" hidden>' +
           '<p class="trans-kicker">우리말 뜻</p>' +
-          '<p class="trans-text">' + esc(level.translation) + '</p>' +
+          '<p class="trans-text">' + esc(level.translation || '') + '</p>' +
         '</div>' +
       '</section>' +
+
+      '<section class="block vocab-block">' +
+        (hasPos
+          ? '<div class="card-block">' +
+              '<div class="card-bar is-sky">' +
+                '<h3 class="bar-title">오늘의 핵심 단어</h3>' +
+                '<span class="bar-en">Key Vocabulary · 🔊 단어를 눌러 발음을 들어 보세요</span>' +
+              '</div>' +
+              '<div class="card-body is-table">' + vocabHtml + '</div>' +
+            '</div>'
+          : '<header class="block-head">' +
+              '<h3 class="block-title"><span class="bar" aria-hidden="true"></span>오늘의 핵심 단어</h3>' +
+              '<p class="block-sub">Main Story Vocabulary · 소리 내어 3번 읽기</p>' +
+            '</header>' + vocabHtml) +
+      '</section>' +
+
+      writeBlockHtml(level) +
+
+      '<section class="block quiz-block">' +
+        (hasPos
+          ? '<div class="card-block">' +
+              '<div class="card-bar is-sky">' +
+                '<h3 class="bar-title">내용 확인 퀴즈</h3>' +
+                '<span class="bar-en">Reading Comprehension</span>' +
+                '<span class="score-chip" data-role="score" aria-live="polite">0/' + level.quiz.length + '점</span>' +
+              '</div>' +
+              '<div class="card-body">' +
+                '<ol class="quiz-list">' + quizItemsHtml(level) + '</ol>' +
+                '<div class="quiz-result" data-role="result" hidden>' +
+                  '<p class="result-score" data-role="resultScore"></p>' +
+                  '<p class="result-msg" data-role="resultMsg"></p>' +
+                  '<button type="button" class="retry-btn" data-role="retry">다시 풀기</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          : '<header class="block-head">' +
+              '<h3 class="block-title"><span class="bar" aria-hidden="true"></span>Check Reading</h3>' +
+              '<p class="block-sub">내용 확인 퀴즈 · 보기를 누르면 바로 채점돼요</p>' +
+              '<span class="score-chip" data-role="score" aria-live="polite">0/' + level.quiz.length + '점</span>' +
+            '</header>' +
+            '<ol class="quiz-list">' + quizItemsHtml(level) + '</ol>' +
+            '<div class="quiz-result" data-role="result" hidden>' +
+              '<p class="result-score" data-role="resultScore"></p>' +
+              '<p class="result-msg" data-role="resultMsg"></p>' +
+              '<button type="button" class="retry-btn" data-role="retry">다시 풀기</button>' +
+            '</div>') +
+      '</section>' +
+
+      thinkBlockHtml(level) +
+    '</section>';
+  }
+
+  function proverbPanelHtml(P) {
+    if (!P) return '';
+    return '<section class="panel proverb" id="panel-proverb" data-panel="proverb" data-accent="gold" aria-label="Lauren&#39;s Proverb Corner" hidden>' +
+      '<div class="proverb-card">' +
+        '<div class="proverb-head">' +
+          '<p class="proverb-title">' + esc(P.title) + '</p>' +
+          '<p class="proverb-sub">' + esc(P.sub) + '</p>' +
+        '</div>' +
+        '<div class="proverb-body">' +
+          '<p class="proverb-quote">“' + esc(P.proverb) + '”</p>' +
+          '<p class="proverb-kr">' + esc(P.proverbKr) + '</p>' +
+          '<div class="proverb-rule" aria-hidden="true"></div>' +
+          illustrationHtml(P.illustration, 'proverb-illust') +
+          '<div class="proverb-meaning">' +
+            '<p class="proverb-label">Meaning</p>' +
+            '<p class="proverb-meaning-en">' + esc(P.meaningEn) + '</p>' +
+            '<p class="proverb-src">' + esc(P.meaningSrc) + '</p>' +
+            '<p class="proverb-explain">' + esc(P.explainKr) + '</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<section class="block proverb-example-card">' +
+        '<p class="ex-label">Example Sentence</p>' +
+        '<p class="ex-en">' + esc(P.example) + '</p>' +
+        '<p class="ex-kr">' + esc(P.exampleKr) + '</p>' +
+      '</section>' +
+
+      '<div class="proverb-two">' +
+        '<section class="mini-card is-sky">' +
+          '<p class="mini-title"><span class="mini-dot" aria-hidden="true"></span>Did you know?</p>' +
+          '<p class="mini-body">' + esc(P.didYouKnow) + '</p>' +
+        '</section>' +
+        '<section class="mini-card is-gold">' +
+          '<p class="mini-title"><span class="mini-dot" aria-hidden="true"></span>This week\'s savings challenge!</p>' +
+          '<p class="mini-body">' + esc(P.challenge) + '</p>' +
+        '</section>' +
+      '</div>' +
+
+      (P.source ? '<p class="proverb-source">' + esc(P.source) + '</p>' : '') +
     '</section>';
   }
 
@@ -250,7 +468,7 @@
       '</li>';
     }).join('');
 
-    return '<section class="panel guide" id="panel-guide" data-panel="guide" data-accent="navy" aria-label="Teacher and Study Guide" hidden>' +
+    return '<section class="panel guide" id="panel-guide" data-panel="guide" data-accent="sky" aria-label="Teacher and Study Guide" hidden>' +
       '<div class="level-head">' +
         '<div class="level-badges">' +
           '<span class="badge">' + esc(g.badge) + '</span>' +
@@ -358,6 +576,55 @@
     });
   }
 
+  /* ------------------------------------------------------------ word audio */
+  /* One shared <audio> element plays the tapped vocabulary word; starting a word
+     pauses the story narration and any other word, and starting a story pauses the word. */
+  function ensureWordAudio() {
+    if (state.wordEl) return state.wordEl;
+    var el = new Audio();
+    el.preload = 'none';
+    el.addEventListener('ended', function () { clearWordUI(); });
+    el.addEventListener('error', function () { clearWordUI(); });
+    state.wordEl = el;
+    return el;
+  }
+
+  function clearWordUI() {
+    if (state.wordBtn) {
+      state.wordBtn.classList.remove('is-playing');
+      state.wordBtn.setAttribute('aria-pressed', 'false');
+    }
+    state.wordBtn = null;
+  }
+
+  function stopWordAudio() {
+    if (state.wordEl && !state.wordEl.paused) {
+      try { state.wordEl.pause(); } catch (err) {}
+    }
+    clearWordUI();
+  }
+
+  function toggleWordAudio(btn) {
+    var src = btn.getAttribute('data-src');
+    if (!src) return;
+    var el = ensureWordAudio();
+    if (state.wordBtn === btn && !el.paused) {
+      stopWordAudio();
+      return;
+    }
+    stopWordAudio();
+    pauseAllAudio();
+    try { el.currentTime = 0; } catch (err) {}
+    el.src = src;
+    state.wordBtn = btn;
+    btn.classList.add('is-playing');
+    btn.setAttribute('aria-pressed', 'true');
+    var pr = el.play();
+    if (pr && typeof pr.catch === 'function') {
+      pr.catch(function () { clearWordUI(); });
+    }
+  }
+
   function togglePlay(levelId) {
     var a = state.audios[levelId];
     if (!a) return;
@@ -374,6 +641,7 @@
           try { state.audios[id].el.pause(); } catch (err) {}
         }
       });
+      stopWordAudio();
       try { el.playbackRate = state.speed; } catch (err) {}
       var promise = el.play();
       if (promise && typeof promise.catch === 'function') {
@@ -440,10 +708,58 @@
     fb.className = 'feedback ' + (correct ? 'is-ok' : 'is-no');
     fb.innerHTML = correct
       ? '<span class="fb-icon" aria-hidden="true">✓</span><span><strong>정답이에요!</strong> ' + esc(q.explain) + '</span>'
-      : '<span class="fb-icon" aria-hidden="true">✗</span><span><strong>아쉬워요!</strong> 정답은 <strong>' + esc(q.options[q.answer]) + '</strong>예요. ' + esc(q.explain) + '</span>';
+      : '<span class="fb-icon" aria-hidden="true">✗</span><span><strong>아쉬워요!</strong> 정답은 <strong>' + esc(q.options[q.answer]) + '</strong> · ' + esc(q.explain) + '</span>';
     fb.hidden = false;
 
     updateScore(panel);
+  }
+
+  function answerShort(item) {
+    if (!item || item.getAttribute('data-answered') === '1') return;
+    var panel = item.closest('.panel');
+    var level = findLevel(panel.getAttribute('data-panel'));
+    if (!level) return;
+    var qi = parseInt(item.getAttribute('data-qi'), 10);
+    var q = level.quiz[qi];
+    var input = item.querySelector('.short-input');
+    var btn = item.querySelector('[data-role="checkShort"]');
+    var val = input.value.trim();
+    if (!val) { input.focus(); return; }
+
+    var accepted = (q.accept && q.accept.length ? q.accept : [q.answer]).map(normText);
+    var correct = accepted.indexOf(normText(val)) !== -1;
+
+    item.setAttribute('data-answered', '1');
+    item.setAttribute('data-correct', correct ? '1' : '0');
+    input.disabled = true;
+    input.classList.add(correct ? 'is-correct' : 'is-wrong');
+    if (btn) btn.disabled = true;
+
+    var fb = item.querySelector('.feedback');
+    fb.className = 'feedback ' + (correct ? 'is-ok' : 'is-no');
+    fb.innerHTML = correct
+      ? '<span class="fb-icon" aria-hidden="true">✓</span><span><strong>정답이에요!</strong> ' + esc(q.explain) + '</span>'
+      : '<span class="fb-icon" aria-hidden="true">✗</span><span><strong>아쉬워요!</strong> 정답은 <strong>' + esc(q.answer) + '</strong> · ' + esc(q.explain) + '</span>';
+    fb.hidden = false;
+
+    updateScore(panel);
+  }
+
+  function checkWrite(item) {
+    if (!item) return;
+    var input = item.querySelector('.write-input');
+    if (!input) return;
+    var val = input.value.trim();
+    if (!val) { input.focus(); return; }
+    var ok = normText(val) === normText(item.getAttribute('data-answer'));
+    var fb = item.querySelector('.feedback');
+    input.classList.toggle('is-correct', ok);
+    input.classList.toggle('is-wrong', !ok);
+    fb.className = 'feedback ' + (ok ? 'is-ok' : 'is-no');
+    fb.innerHTML = ok
+      ? '<span class="fb-icon" aria-hidden="true">✓</span><span><strong>정확해요!</strong> 문장을 잘 썼어요.</span>'
+      : '<span class="fb-icon" aria-hidden="true">✗</span><span><strong>아직이에요.</strong> 점선 문장을 다시 보면서 써 보세요.</span>';
+    fb.hidden = false;
   }
 
   function resultMessage(score, total) {
@@ -493,6 +809,14 @@
         var flag = b.querySelector('.opt-flag');
         if (flag) flag.textContent = '';
       }
+      var shortInput = it.querySelector('.short-input');
+      if (shortInput) {
+        shortInput.disabled = false;
+        shortInput.value = '';
+        shortInput.classList.remove('is-correct', 'is-wrong');
+        var shortBtn = it.querySelector('[data-role="checkShort"]');
+        if (shortBtn) shortBtn.disabled = false;
+      }
       var fb = it.querySelector('.feedback');
       fb.hidden = true;
       fb.innerHTML = '';
@@ -532,8 +856,17 @@
       return;
     }
 
+    var wordBtn = t.closest('[data-role="wordAudio"]');
+    if (wordBtn) { toggleWordAudio(wordBtn); return; }
+
     var opt = t.closest('.opt');
     if (opt) { answerQuestion(opt); return; }
+
+    var shortBtn = t.closest('[data-role="checkShort"]');
+    if (shortBtn) { answerShort(shortBtn.closest('.quiz-item')); return; }
+
+    var writeBtn = t.closest('[data-role="checkWrite"]');
+    if (writeBtn) { checkWrite(writeBtn.closest('.trace-item')); return; }
 
     var retry = t.closest('[data-role="retry"]');
     if (retry) {
@@ -554,17 +887,40 @@
 
   function onPanelInput(e) {
     var input = e.target;
-    if (!input || !input.classList || !input.classList.contains('progress')) return;
-    var card = input.closest('.story-card');
-    if (!card) return;
-    var a = state.audios[card.getAttribute('data-level')];
-    if (!a) return;
-    var d = a.el.duration;
-    if (isFinite(d) && d > 0) {
-      var pct = parseFloat(input.value);
-      a.el.currentTime = (pct / 100) * d;
-      input.style.setProperty('--p', pct + '%');
-      a.now.textContent = fmtTime(a.el.currentTime);
+    if (!input || !input.classList) return;
+    if (input.classList.contains('progress')) {
+      var card = input.closest('.story-card');
+      if (!card) return;
+      var a = state.audios[card.getAttribute('data-level')];
+      if (!a) return;
+      var d = a.el.duration;
+      if (isFinite(d) && d > 0) {
+        var pct = parseFloat(input.value);
+        a.el.currentTime = (pct / 100) * d;
+        input.style.setProperty('--p', pct + '%');
+        a.now.textContent = fmtTime(a.el.currentTime);
+      }
+      return;
+    }
+    if (input.classList.contains('write-input')) {
+      var item = input.closest('.trace-item');
+      if (!item) return;
+      input.classList.remove('is-correct', 'is-wrong');
+      var fb = item.querySelector('.feedback');
+      if (fb) { fb.hidden = true; fb.className = 'feedback'; fb.innerHTML = ''; }
+    }
+  }
+
+  function onPanelKeydown(e) {
+    if (e.key !== 'Enter') return;
+    var t = e.target;
+    if (!t || !t.classList) return;
+    if (t.classList.contains('short-input')) {
+      e.preventDefault();
+      answerShort(t.closest('.quiz-item'));
+    } else if (t.classList.contains('write-input')) {
+      e.preventDefault();
+      checkWrite(t.closest('.trace-item'));
     }
   }
 
@@ -590,6 +946,7 @@
         try { state.audios[id].el.pause(); } catch (err) {}
       }
     });
+    stopWordAudio();
 
     if (!opts || !opts.noScroll) {
       var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -619,6 +976,7 @@
 
   function renderIssue(issue) {
     pauseAllAudio();
+    stopWordAudio();
     state.issue = issue;
     state.audios = {};
     state.activeTab = null;
@@ -633,7 +991,7 @@
       els.cover.hidden = false;
       els.coverSourceWebp.setAttribute('srcset', (c.webpSmall ? c.webpSmall + ' 480w, ' : '') + c.webp + ' 960w');
       els.coverSourceJpg.setAttribute('srcset', (c.jpgSmall ? c.jpgSmall + ' 480w, ' : '') + c.jpg + ' 960w');
-      els.coverImg.setAttribute('sizes', '(max-width: 600px) calc(100vw - 40px), 520px');
+      els.coverImg.setAttribute('sizes', '(max-width: 600px) calc(100vw - 32px), 528px');
       els.coverImg.src = c.jpg;
       els.coverImg.alt = c.alt || '';
       els.coverCaption.textContent = c.caption || '';
@@ -644,7 +1002,9 @@
 
     fillIssueSelect(issue.id);
     buildTabs(issue);
-    els.panels.innerHTML = issue.levels.map(levelPanelHtml).join('') + guidePanelHtml(issue.guide);
+    els.panels.innerHTML = issue.levels.map(function (lv) { return levelPanelHtml(lv); }).join('') +
+      proverbPanelHtml(issue.proverb) +
+      guidePanelHtml(issue.guide);
     issue.levels.forEach(setupAudio);
     applySpeedUI();
 
@@ -671,6 +1031,7 @@
     });
     els.panels.addEventListener('click', onPanelClick);
     els.panels.addEventListener('input', onPanelInput);
+    els.panels.addEventListener('keydown', onPanelKeydown);
     els.issueSelect.addEventListener('change', function () {
       var id = els.issueSelect.value;
       var iss = null;
