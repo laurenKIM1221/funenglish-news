@@ -190,7 +190,7 @@
         '</tr>' +
         '<tr class="vg-ex">' +
           '<td colspan="4">' +
-            '<span class="v-ex-label">Example Sentences</span>' +
+            '<span class="v-ex-label">Example Sentences 관련 예문</span>' +
             '<p class="v-ex">' + esc(v.example) + '</p>' +
             (v.exampleKr ? '<p class="v-ex-kr">' + esc(v.exampleKr) + '</p>' : '') +
           '</td>' +
@@ -435,7 +435,7 @@
           '<p class="mini-body">' + esc(P.didYouKnow) + '</p>' +
         '</section>' +
         '<section class="mini-card is-gold">' +
-          '<p class="mini-title"><span class="mini-dot" aria-hidden="true"></span>This week\'s savings challenge!</p>' +
+          '<p class="mini-title"><span class="mini-dot" aria-hidden="true"></span>100-Day Savings Challenge!</p>' +
           '<p class="mini-body">' + esc(P.challenge) + '</p>' +
         '</section>' +
       '</div>' +

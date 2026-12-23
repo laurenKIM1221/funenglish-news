@@ -301,10 +301,10 @@ window.FUNENGLISH_ISSUES = [
           "But big trees and big toys cost a lot.",
           "This year, small things are popular.",
           "A small tree is 9,900 won.",
-          "An advent calendar is 3,000 won.",
+          "An empty advent calendar costs 3,000 won.",
           "It has 24 small doors.",
           "You open one door every day.",
-          "It is only 125 won a day.",
+          "That is 125 won a day for the calendar alone.",
           "You can put candy and small gifts behind the doors.",
           "You don't need a lot of money to enjoy Christmas."
         ],
@@ -332,8 +332,8 @@ window.FUNENGLISH_ISSUES = [
             "ipa": "/ˈædvent ˌkæləndɚ/",
             "pos": "noun",
             "meaning": "어드벤트 캘린더 (24칸 달력)",
-            "example": "An advent calendar is 3,000 won.",
-            "exampleKr": "어드벤트 캘린더는 3,000원이에요.",
+            "example": "An empty advent calendar costs 3,000 won.",
+            "exampleKr": "빈 어드벤트 캘린더는 3,000원이에요.",
             "audio": "assets/audio/issue02/vocab/advent-calendar.mp3"
           },
           {
@@ -391,10 +391,10 @@ window.FUNENGLISH_ISSUES = [
             "explain": "‘It has 24 small doors.’라고 했어요."
           }
         ],
-        "translation": "크리스마스는 12월 25일이에요. 사람들은 집에서 행복한 크리스마스를 보내고 싶어 해요. 하지만 큰 트리와 큰 장난감은 돈이 많이 들어요. 올해는 작은 물건들이 인기가 많아요. 작은 트리는 9,900원이에요. 어드벤트 캘린더는 3,000원이에요. 그것에는 작은 문이 24개 있어요. 여러분은 매일 문 하나를 열어요. 하루에 125원밖에 안 해요. 문 뒤에 사탕과 작은 선물을 넣을 수 있어요. 크리스마스를 즐기는 데 돈이 많이 필요하지는 않아요.",
+        "translation": "크리스마스는 12월 25일이에요. 사람들은 집에서 행복한 크리스마스를 보내고 싶어 해요. 하지만 큰 트리와 큰 장난감은 돈이 많이 들어요. 올해는 작은 물건들이 인기가 많아요. 작은 트리는 9,900원이에요. 빈 어드벤트 캘린더는 3,000원이에요. 그것에는 작은 문이 24개 있어요. 여러분은 매일 문 하나를 열어요. 달력 값만 해도 하루에 125원이에요. 문 뒤에 사탕과 작은 선물을 넣을 수 있어요. 크리스마스를 즐기는 데 돈이 많이 필요하지는 않아요.",
         "trace": [
           "Christmas is on December 25.",
-          "An advent calendar is 3,000 won."
+          "An empty advent calendar costs 3,000 won."
         ],
         "free": "You don't need a lot of money to enjoy Christmas."
       },
@@ -420,7 +420,7 @@ window.FUNENGLISH_ISSUES = [
         "mode": "paragraph",
         "paragraphs": [
           "Christmas is just around the corner. Many families want to make their home feel special, but big trees and expensive toys can be a burden. This year, small, affordable items are selling well in Korea. For example, a 120-centimeter tree at a convenience store costs 9,900 won, and a Christmas sticker costs 3,000 won.",
-          "Advent calendars are also very popular. An advent calendar is a calendar with 24 small doors, from December 1 to Christmas Eve. You open one door every day and find a small gift inside. At Daiso, an empty 24-door calendar costs 3,000 won. That is only 125 won a day. You can put candy or a small note behind each door.",
+          "Advent calendars are also very popular. They usually have 24 doors, from December 1 to Christmas Eve. You open one door every day and find a small gift inside. At Daiso, an empty 24-door calendar costs 3,000 won. That is only 125 won a day for the calendar alone. You can put candy or a small note behind each door.",
           "This way, people can enjoy the holiday without spending too much money."
         ],
         "vocab": [
@@ -447,8 +447,8 @@ window.FUNENGLISH_ISSUES = [
             "ipa": "/ˈkæləndɚ/",
             "pos": "noun",
             "meaning": "달력",
-            "example": "It is a calendar with 24 small doors.",
-            "exampleKr": "작은 문이 24개 있는 달력이에요.",
+            "example": "Advent calendars usually have 24 doors.",
+            "exampleKr": "어드벤트 캘린더에는 보통 문이 24개 있어요.",
             "audio": "assets/audio/issue02/vocab/calendar.mp3"
           },
           {
@@ -508,7 +508,7 @@ window.FUNENGLISH_ISSUES = [
             "explain": "‘You can put candy or a small note behind each door.’라고 했어요."
           }
         ],
-        "translation": "크리스마스가 코앞으로 다가왔어요. 많은 가정이 집을 특별하게 꾸미고 싶어 하지만, 큰 트리와 비싼 장난감은 부담이 될 수 있어요. 올해 한국에서는 작고 가격이 알맞은 물건들이 잘 팔리고 있어요. 예를 들어 편의점의 120센티미터 트리는 9,900원이고, 크리스마스 스티커는 3,000원이에요. 어드벤트 캘린더도 아주 인기가 많아요. 어드벤트 캘린더는 12월 1일부터 크리스마스 이브까지 작은 문이 24개 있는 달력이에요. 매일 문 하나를 열면 안에 작은 선물이 들어 있어요. 다이소에서는 빈 24칸 달력이 3,000원이에요. 하루에 125원꼴이지요. 각 문 뒤에 사탕이나 작은 쪽지를 넣을 수 있어요. 이렇게 하면 너무 많은 돈을 쓰지 않고도 휴일을 즐길 수 있어요.",
+        "translation": "크리스마스가 코앞으로 다가왔어요. 많은 가정이 집을 특별하게 꾸미고 싶어 하지만, 큰 트리와 비싼 장난감은 부담이 될 수 있어요. 올해 한국에서는 작고 가격이 알맞은 물건들이 잘 팔리고 있어요. 예를 들어 편의점의 120센티미터 트리는 9,900원이고, 크리스마스 스티커는 3,000원이에요. 어드벤트 캘린더도 아주 인기가 많아요. 어드벤트 캘린더에는 보통 12월 1일부터 크리스마스 이브까지 문이 24개 있어요. 매일 문 하나를 열면 안에 작은 선물이 들어 있어요. 다이소에서는 빈 24칸 달력이 3,000원이에요. 달력 값만 해도 하루에 125원꼴이지요. 각 문 뒤에 사탕이나 작은 쪽지를 넣을 수 있어요. 이렇게 하면 너무 많은 돈을 쓰지 않고도 휴일을 즐길 수 있어요.",
         "think": {
           "en": "Do you think a gift is better when it is expensive? Why or why not? Write two sentences.",
           "kr": "선물은 비쌀 때 더 좋다고 생각하나요? 왜 그런지 이유를 들어 두 문장으로 써 보세요."
@@ -536,8 +536,8 @@ window.FUNENGLISH_ISSUES = [
         "mode": "paragraph",
         "paragraphs": [
           "With Christmas just days away, many Korean shoppers are changing the way they celebrate. Instead of buying large, expensive decorations, they are choosing small items that cost less but make their homes feel warm and festive. According to a report by Edaily on December 21, Daiso’s Christmas sales from November 12 to December 16 rose about 5 percent from the previous year, and some of its Christmas block sets even sold out.",
-          "Christmas sales are also rising at convenience stores. GS25’s holiday-related sales jumped 109.4 percent during the first sixteen days of December compared with the same period last year. Advent calendars are especially popular at CU: its Christmas sales grew 25.9 percent, and three of its top five holiday items were advent calendars.",
-          "This tradition, which began in Europe, counts down to Christmas with 24 small doors and a daily surprise. Daiso even sells an empty 24-door calendar for 3,000 won, which works out to just 125 won per day, so customers can fill it with their own candy, notes, or homemade coupons. Industry experts say shoppers now care not only about price but also about usefulness and fun. The report suggests that in a time of high prices, one small product can bring many days of joy."
+          "Christmas sales are also rising at convenience stores. GS25’s Christmas-related sales jumped 109.4 percent during the first sixteen days of December compared with the same period last year. Advent calendars are especially popular at CU: its Christmas sales grew 25.9 percent, and three of its top five holiday items were advent calendars.",
+          "This tradition, which began in Europe, counts down to Christmas with 24 small doors and a daily surprise. Daiso even sells an empty 24-door calendar for 3,000 won, which works out to just 125 won per day, so customers can fill it with their own candy, notes, or homemade coupons. Retailers say shoppers now care not only about price but also about usefulness and fun. The report suggests that in a time of high prices, one small product can bring many days of joy."
         ],
         "vocab": [
           {
@@ -600,7 +600,7 @@ window.FUNENGLISH_ISSUES = [
           },
           {
             "type": "short",
-            "prompt": "By what percentage did GS25's Christmas sales increase?",
+            "prompt": "By what percentage did GS25's Christmas-related sales increase?",
             "answer": "109.4 percent",
             "accept": [
               "109.4 percent",
@@ -608,11 +608,11 @@ window.FUNENGLISH_ISSUES = [
               "109.4",
               "109.4 %"
             ],
-            "explain": "‘GS25’s holiday-related sales jumped 109.4 percent…’라고 했어요."
+            "explain": "‘GS25’s Christmas-related sales jumped 109.4 percent…’라고 했어요."
           },
           {
             "type": "short",
-            "prompt": "According to industry experts, what do shoppers care about now?",
+            "prompt": "According to retailers, what do shoppers care about now?",
             "answer": "price, usefulness, and fun",
             "accept": [
               "price, usefulness, and fun",
@@ -620,13 +620,13 @@ window.FUNENGLISH_ISSUES = [
               "price usefulness and fun",
               "price usefulness fun"
             ],
-            "explain": "‘…shoppers now care not only about price but also about usefulness and fun.’라고 했어요."
+            "explain": "‘Retailers say shoppers now care not only about price but also about usefulness and fun.’라고 했어요."
           }
         ],
-        "translation": "크리스마스가 며칠 앞으로 다가오면서, 많은 한국 소비자가 크리스마스를 즐기는 방식을 바꾸고 있어요. 크고 비싼 장식품을 사는 대신, 값은 덜 들지만 집을 따뜻하고 축제 분위기로 만들어 주는 작은 물건들을 고르고 있어요. 12월 21일 이데일리 보도에 따르면, 다이소의 11월 12일부터 12월 16일까지 크리스마스 매출은 지난해보다 약 5퍼센트 올랐고, 일부 크리스마스 블록 세트는 아예 매진되기도 했어요. 편의점에서도 크리스마스 매출이 오르고 있어요. GS25의 휴일 관련 매출은 12월 첫 16일 동안 지난해 같은 기간보다 109.4퍼센트 급증했어요. CU에서는 어드벤트 캘린더가 특히 인기가 많아요. 크리스마스 매출이 25.9퍼센트 늘었고, 인기 휴일 상품 상위 5개 중 3개가 어드벤트 캘린더였어요. 유럽에서 시작된 이 전통은 작은 문 24개와 매일의 깜짝 선물로 크리스마스를 카운트다운해요. 다이소는 빈 24칸 달력까지 3,000원에 팔고 있어요. 하루에 딱 125원꼴이지요. 그래서 손님들은 자기만의 사탕, 쪽지, 직접 만든 쿠폰으로 채울 수 있어요. 업계 전문가들은 소비자가 이제 가격뿐 아니라 쓸모와 재미도 따진다고 말해요. 이 보도는 물가가 높은 시기에도 작은 물건 하나가 여러 날의 기쁨을 가져올 수 있다고 전해요.",
+        "translation": "크리스마스가 며칠 앞으로 다가오면서, 많은 한국 소비자가 크리스마스를 즐기는 방식을 바꾸고 있어요. 크고 비싼 장식품을 사는 대신, 값은 덜 들지만 집을 따뜻하고 축제 분위기로 만들어 주는 작은 물건들을 고르고 있어요. 12월 21일 이데일리 보도에 따르면, 다이소의 11월 12일부터 12월 16일까지 크리스마스 매출은 지난해보다 약 5퍼센트 올랐고, 일부 크리스마스 블록 세트는 아예 매진되기도 했어요. 편의점에서도 크리스마스 매출이 오르고 있어요. GS25의 크리스마스 관련 매출은 12월 첫 16일 동안 지난해 같은 기간보다 109.4퍼센트 급증했어요. CU에서는 어드벤트 캘린더가 특히 인기가 많아요. 크리스마스 매출이 25.9퍼센트 늘었고, 인기 휴일 상품 상위 5개 중 3개가 어드벤트 캘린더였어요. 유럽에서 시작된 이 전통은 작은 문 24개와 매일의 깜짝 선물로 크리스마스를 카운트다운해요. 다이소는 빈 24칸 달력까지 3,000원에 팔고 있어요. 하루에 딱 125원꼴이지요. 그래서 손님들은 자기만의 사탕, 쪽지, 직접 만든 쿠폰으로 채울 수 있어요. 소매업체들은 소비자가 이제 가격뿐 아니라 쓸모와 재미도 따진다고 말해요. 이 보도는 물가가 높은 시기에도 작은 물건 하나가 여러 날의 기쁨을 가져올 수 있다고 전해요.",
         "think": {
-          "en": "In a time of high prices, which is the most important when you buy a gift: price, usefulness, or fun? Give an example.",
-          "kr": "물가가 높을 때 선물을 살 때 가장 중요한 것은 가격, 쓸모, 재미 중 무엇인가요? 예를 들어 보세요."
+          "en": "In a time of high prices, which is the most important when you buy a gift: price, usefulness, or fun? Give an example. Write three sentences.",
+          "kr": "물가가 높을 때 선물을 살 때 가장 중요한 것은 가격, 쓸모, 재미 중 무엇인가요? 예를 들어 세 문장으로 써 보세요."
         }
       }
     ],
@@ -641,7 +641,7 @@ window.FUNENGLISH_ISSUES = [
       "example": "I put 100 won in my piggy bank every day. My dad says, “A penny saved is a penny earned.”",
       "exampleKr": "나는 매일 저금통에 100원을 넣어요. 아빠는 ‘한 푼 아끼는 건 한 푼 버는 것과 같단다’라고 말씀하세요.",
       "didYouKnow": "미국에서 ‘penny’는 1달러의 1/100인 동전이에요. 작아도 하나씩 모으면 커져요. 이 속담은 17세기 조지 허버트의 속담집에 조금 다른 모습(‘A penny spar’d is twice got’)으로 실리기도 했대요.",
-      "challenge": "이번 주 도전! 100원짜리 동전을 하루에 하나씩 100일 동안 모으면?  100 won × 100 days = 10,000 won!",
+      "challenge": "100일 도전! 100원짜리 동전을 하루에 하나씩 100일 동안 모으면? 100 won × 100 days = 10,000 won!",
       "source": "출처 · Cambridge Dictionary ‘a penny saved is a penny earned’ · Merriam-Webster ‘a penny saved (is a penny earned)’ · Dictionary.com · Phrases.org.uk",
       "illustration": {
         "webp": "assets/issue02-proverb-960.webp",
