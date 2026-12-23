@@ -312,7 +312,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "popular",
             "ipa": "/ˈpɑːpjəlɚ/",
-            "pos": "adj",
+            "pos": "adj.",
             "meaning": "인기 있는",
             "example": "Small things are popular.",
             "exampleKr": "작은 물건들이 인기가 많아요.",
@@ -321,7 +321,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "cost",
             "ipa": "/kɑːst/",
-            "pos": "verb",
+            "pos": "v.",
             "meaning": "값이 들다, 비용이 들다",
             "example": "Big toys cost a lot.",
             "exampleKr": "큰 장난감은 값이 많이 들어요.",
@@ -330,7 +330,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "advent calendar",
             "ipa": "/ˈædvent ˌkæləndɚ/",
-            "pos": "noun",
+            "pos": "n.",
             "meaning": "어드벤트 캘린더 (24칸 달력)",
             "example": "An empty advent calendar costs 3,000 won.",
             "exampleKr": "빈 어드벤트 캘린더는 3,000원이에요.",
@@ -339,7 +339,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "door",
             "ipa": "/dɔːr/",
-            "pos": "noun",
+            "pos": "n.",
             "meaning": "문",
             "example": "It has 24 small doors.",
             "exampleKr": "그것에는 작은 문이 24개 있어요.",
@@ -348,7 +348,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "gift",
             "ipa": "/ɡɪft/",
-            "pos": "noun",
+            "pos": "n.",
             "meaning": "선물",
             "example": "You can put small gifts behind the doors.",
             "exampleKr": "문 뒤에 작은 선물을 넣을 수 있어요.",
@@ -427,7 +427,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "expensive",
             "ipa": "/ɪkˈspensɪv/",
-            "pos": "adj",
+            "pos": "adj.",
             "meaning": "값비싼",
             "example": "Expensive toys can be a burden.",
             "exampleKr": "비싼 장난감은 부담이 될 수 있어요.",
@@ -436,7 +436,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "burden",
             "ipa": "/ˈbɝːdən/",
-            "pos": "noun",
+            "pos": "n.",
             "meaning": "부담, 짐",
             "example": "Big trees and expensive toys can be a burden.",
             "exampleKr": "큰 트리와 비싼 장난감은 부담이 될 수 있어요.",
@@ -445,7 +445,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "calendar",
             "ipa": "/ˈkæləndɚ/",
-            "pos": "noun",
+            "pos": "n.",
             "meaning": "달력",
             "example": "Advent calendars usually have 24 doors.",
             "exampleKr": "어드벤트 캘린더에는 보통 문이 24개 있어요.",
@@ -454,7 +454,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "empty",
             "ipa": "/ˈempti/",
-            "pos": "adj",
+            "pos": "adj.",
             "meaning": "비어 있는, 빈",
             "example": "An empty 24-door calendar costs 3,000 won.",
             "exampleKr": "빈 24칸 달력은 3,000원이에요.",
@@ -463,7 +463,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "spend",
             "ipa": "/spend/",
-            "pos": "verb",
+            "pos": "v.",
             "meaning": "(돈·시간을) 쓰다, 지출하다",
             "example": "This way, people can enjoy the holiday without spending too much money.",
             "exampleKr": "이렇게 하면 사람들은 돈을 너무 많이 쓰지 않고 크리스마스를 즐길 수 있어요.",
@@ -543,7 +543,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "decoration",
             "ipa": "/ˌdekəˈreɪʃən/",
-            "pos": "noun",
+            "pos": "n.",
             "meaning": "장식, 장식품",
             "example": "They choose small items instead of big decorations.",
             "exampleKr": "큰 장식품 대신 작은 물건을 골라요.",
@@ -552,7 +552,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "rise",
             "ipa": "/raɪz/",
-            "pos": "verb",
+            "pos": "v.",
             "meaning": "오르다, 증가하다",
             "example": "Daiso’s Christmas sales rose about 5 percent.",
             "exampleKr": "다이소의 크리스마스 매출이 약 5% 올랐어요.",
@@ -561,7 +561,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "sell out",
             "ipa": "/sel aʊt/",
-            "pos": "phr. v",
+            "pos": "phr. v.",
             "meaning": "매진되다, 다 팔리다",
             "example": "Some Christmas block sets even sold out.",
             "exampleKr": "일부 크리스마스 블록 세트는 아예 매진되기도 했어요.",
@@ -570,7 +570,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "tradition",
             "ipa": "/trəˈdɪʃən/",
-            "pos": "noun",
+            "pos": "n.",
             "meaning": "전통",
             "example": "This tradition began in Europe.",
             "exampleKr": "이 전통은 유럽에서 시작됐어요.",
@@ -579,7 +579,7 @@ window.FUNENGLISH_ISSUES = [
           {
             "word": "work out",
             "ipa": "/wɝːk aʊt/",
-            "pos": "phr. v",
+            "pos": "phr. v.",
             "meaning": "(계산해 보니) ~이 되다",
             "example": "It works out to just 125 won per day.",
             "exampleKr": "계산해 보면 하루에 딱 125원이 돼요.",

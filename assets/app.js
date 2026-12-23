@@ -4,8 +4,8 @@
    - 탭: Level 1 · Level 2 · Level 3 · (이슈에 있으면) Proverb / Guide
    - 지문 카드 탭(또는 ▶ 버튼) → 해당 레벨 MP3 재생/일시정지
    - 진행 바 + 속도(0.85x · 1.0x · 1.15x)
-   - 핵심 단어 표(POS 품사 칼럼 · Example Sentences)
-   - Read & Write(따라 쓰기) · Think & Write(3줄 쓰기)
+   - 핵심 단어 표(품사 칼럼 · Example Sentences)
+   - Read & Write(따라 쓰기) · Think & Write(영작)
    - Reading Comprehension 즉시 채점(선택형 · 단답형)
    - Lauren's Proverb Corner
    ===================================================================== */
@@ -203,7 +203,7 @@
         '<thead><tr>' +
           '<th scope="col" class="th-word">Word</th>' +
           '<th scope="col" class="th-ipa">Pronunciation</th>' +
-          '<th scope="col" class="th-pos">POS</th>' +
+          '<th scope="col" class="th-pos">품사</th>' +
           '<th scope="col" class="th-mean">Meaning</th>' +
         '</tr></thead>' +
         rows +
@@ -255,7 +255,7 @@
       return '<li class="trace-item" data-ti="' + i + '" data-answer="' + esc(s) + '">' +
         '<p class="trace-sentence">' + esc(s) + '</p>' +
         '<div class="write-row">' +
-          '<input class="write-input" type="text" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="점선 문장을 따라 써 보세요" aria-label="따라 쓰기 ' + (i + 1) + '">' +
+          '<input class="write-input" type="text" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="여기에 따라 써 보세요" aria-label="따라 쓰기 ' + (i + 1) + '">' +
           '<button type="button" class="write-check" data-role="checkWrite">확인</button>' +
         '</div>' +
         '<div class="feedback" role="status" aria-live="polite" hidden></div>' +
@@ -265,7 +265,7 @@
     if (level.free) {
       free = '<div class="free-write">' +
         '<p class="free-sentence"><span class="free-tag">직접 써 보세요</span>' + esc(level.free) + '</p>' +
-        '<textarea class="ruled-box ruled-2" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="직접 써 보기" placeholder="직접 써 보세요"></textarea>' +
+        '<textarea class="write-box write-box-2" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="직접 써 보기" placeholder="여기에 써 보세요"></textarea>' +
       '</div>';
     }
     return '<section class="block write-block">' +
@@ -292,7 +292,7 @@
         '<div class="card-body is-tint">' +
           '<p class="think-en">' + esc(level.think.en) + '</p>' +
           '<p class="think-kr">' + esc(level.think.kr) + '</p>' +
-          '<textarea class="ruled-box ruled-3" rows="3" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Think and Write 답 쓰기" placeholder="Write your answer here"></textarea>' +
+          '<textarea class="write-box write-box-3" rows="3" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Think and Write 답 쓰기" placeholder="Write your answer here"></textarea>' +
         '</div>' +
       '</div>' +
     '</section>';
@@ -758,7 +758,7 @@
     fb.className = 'feedback ' + (ok ? 'is-ok' : 'is-no');
     fb.innerHTML = ok
       ? '<span class="fb-icon" aria-hidden="true">✓</span><span><strong>정확해요!</strong> 문장을 잘 썼어요.</span>'
-      : '<span class="fb-icon" aria-hidden="true">✗</span><span><strong>아직이에요.</strong> 점선 문장을 다시 보면서 써 보세요.</span>';
+      : '<span class="fb-icon" aria-hidden="true">✗</span><span><strong>아직이에요.</strong> 위의 문장을 다시 보면서 써 보세요.</span>';
     fb.hidden = false;
   }
 

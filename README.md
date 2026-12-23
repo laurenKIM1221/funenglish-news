@@ -8,9 +8,9 @@
 
 - **호수 선택**: 상단 드롭다운에서 제2호(기본)와 제1호(2026-12-18 동지 특집)를 오갈 수 있습니다.
 - **탭 4개 (제2호)**: `Level 1` · `Level 2` · `Level 3` · `Proverb` — Teacher & Study Guide / Sources 탭은 제2호에 넣지 않았습니다(검수 후 별도 결정).
-  - **Level 1**: 지문 11문장 + 플랫 일러스트 + 탭 재생 음원(0.85x · 1.0x · 1.15x) + 우리말 해석 토글 + 핵심 단어 표(POS 품사 칼럼 · Example Sentences 관련 예문 · 단어 옆 🔊 발음 듣기) + **Read & Write**(따라 쓰기 2문장 + 직접 쓰기 1문장) + **Reading Comprehension**(선택형 1 · 단답형 2, 즉시 채점). Think & Write 없음.
+  - **Level 1**: 지문 11문장 + 플랫 일러스트 + 탭 재생 음원(0.85x · 1.0x · 1.15x) + 우리말 해석 토글 + 핵심 단어 표(품사 칼럼 · Example Sentences 관련 예문 · 단어 옆 🔊 발음 듣기) + **Read & Write**(따라 쓰기 2문장 + 직접 쓰기 1문장) + **Reading Comprehension**(선택형 1 · 단답형 2, 즉시 채점). Think & Write 없음.
   - **단어 발음**: 핵심 단어 15개 각각에 개별 MP3(`assets/audio/issue02/vocab/*.mp3`, Sulafat 목소리)가 연결되어 단어 옆 🔊 버튼을 누르면 재생됩니다. 다른 단어·지문 음원을 누르면 재생 중이던 음원은 먼저 멈춥니다.
-  - **Level 2 · 3**: 지문 문단 + 일러스트 + 음원 + 우리말 해석 + 핵심 단어 표(POS: `adj` `noun` `verb` `phr. v`) + **Reading Comprehension** + **Think & Write**(3줄 쓰기 상자). 따라 쓰기(Read & Write) 없음.
+  - **Level 2 · 3**: 지문 문단 + 일러스트 + 음원 + 우리말 해석 + 핵심 단어 표(품사: `adj.` `n.` `v.` `phr. v.`) + **Reading Comprehension** + **Think & Write**(쓰기 상자). 따라 쓰기(Read & Write) 없음.
   - **Proverb (Lauren's Proverb Corner)**: "A penny saved is a penny earned." + 일러스트 + Meaning + Example Sentence + Did you know? + 100-Day Savings Challenge!
 - **본문·음원**: v5 최종 교정본 기준(제2호 지문 3개 레벨 MP3는 v5 Sulafat 음원, 33.0초 · 51.9초 · 80.8초)
 - **브랜드 팔레트(v4)**: 순백색 바탕 · 스카이블루 `#1D6FE2` · 머스터드 `#F5B82E` · 라운드 카드
@@ -37,9 +37,9 @@ manifest.json         홈 화면 추가용 웹앱 매니페스트
 2. `data/issues.js`의 `window.FUNENGLISH_ISSUES` 배열 **맨 끝**에 새 호 객체를 추가합니다.
    - 공통: `id`, `no`, `label`, `heroSub`, `footer`, `cover`, `levels[3]` (+ 선택 `proverb`, `guide`).
    - `levels[]`: `id`(`level1`/`level2`/`level3`), `theme`(`sky`/`gold`/`deep`), `tab`, `tabSub`, `badge`, `badgeSub`, `title`, `titleKr`, `audience`, `audio`, `illustration`, `paragraphs`, `vocab`, `quiz`, `translation`.
-   - `vocab[]`: `{ word, ipa, pos, meaning, example, exampleKr }` — `pos`가 있으면 POS 칼럼이 있는 단어 표로 그려집니다.
+   - `vocab[]`: `{ word, ipa, pos, meaning, example, exampleKr }` — `pos`가 있으면 품사 칼럼이 있는 단어 표로 그려집니다.
    - `quiz[]`: `type`은 `"choice"`(보기 `options` + 정답 index `answer`), `"short"`(단답 `accept` 배열 + 표시용 `answer`), 또는 제1호 방식의 `"blank"`/`"ox"`.
-   - 선택 필드: `trace`(따라 쓰기 문장 배열) + `free`(직접 쓰기 문장) → Read & Write 카드, `think: { en, kr }` → Think & Write 3줄 상자, `proverb` → Proverb 탭.
+   - 선택 필드: `trace`(따라 쓰기 문장 배열) + `free`(직접 쓰기 문장) → Read & Write 카드, `think: { en, kr }` → Think & Write 쓰기 상자, `proverb` → Proverb 탭.
 3. GitHub `laurenKIM1221/funenglish-news`의 `main`에 push하면 Vercel이 자동으로 다시 배포합니다.
 
 ## 로컬 미리보기

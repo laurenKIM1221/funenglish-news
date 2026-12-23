@@ -768,16 +768,16 @@ button, select, input, textarea { font-family: inherit; }
   color: var(--muted);
 }
 
-/* Issue 2 · Key Vocabulary table with POS column */
+/* Issue 2 · Key Vocabulary table with part-of-speech (품사) column */
 .vocab-table-wrap { overflow: hidden; }
 .vocab-table {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
 }
-.th-word { width: 38%; }
+.th-word { width: 36.5%; }
 .th-ipa { width: 25%; }
-.th-pos { width: 12%; }
+.th-pos { width: 13.5%; }
 .th-mean { width: 25%; }
 .vocab-table thead th {
   background: var(--sky-tint);
@@ -909,11 +909,9 @@ button, select, input, textarea { font-family: inherit; }
 
 /* -------------------------------------------------------- read & write */
 .trace-list { padding: 4px 14px 0; }
-.trace-item { padding: 13px 0 12px; border-bottom: 1px dashed var(--gold-line); }
+.trace-item { padding: 13px 0 12px; }
 .trace-sentence {
   display: block;
-  padding-bottom: 5px;
-  border-bottom: 2px dotted var(--sky-line);
   font-family: var(--font-en);
   font-weight: 700;
   font-size: 18px;
@@ -988,35 +986,30 @@ button, select, input, textarea { font-family: inherit; }
   vertical-align: 1px;
 }
 
-/* ruled writing box (3-line Think & Write / 1-line free write) */
-.ruled-box {
+/* writing box (Think & Write / free write) — plain typing box, no ruled lines */
+.write-box {
   display: block;
   width: 100%;
   margin-top: 10px;
-  padding: 0 2px;
-  border: 0;
+  padding: 10px 14px;
+  border: 1.5px solid var(--rule);
+  border-radius: 12px;
   outline: none;
   resize: none;
-  background-color: transparent;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px, transparent 30px,
-    #94A3B8 30px, #94A3B8 31px,
-    transparent 31px, transparent 32px
-  );
+  background: #fff;
   font-family: var(--font-en);
   font-weight: 500;
   font-size: 16.5px;
-  line-height: 32px;
+  line-height: 1.5;
   color: var(--ink);
   -webkit-appearance: none;
   appearance: none;
-  overflow: hidden;
+  overflow: auto;
 }
-.ruled-box::placeholder { color: #94A3B8; font-weight: 500; font-size: 14.5px; }
-.ruled-box:focus { box-shadow: 0 0 0 2px var(--sky-soft); border-radius: 4px; }
-.ruled-3 { height: 96px; }
-.ruled-2 { height: 64px; }
+.write-box::placeholder { color: #94A3B8; font-weight: 500; font-size: 14.5px; }
+.write-box:focus { border-color: var(--sky); box-shadow: 0 0 0 3px var(--sky-soft); }
+.write-box-3 { height: 128px; }
+.write-box-2 { height: 76px; }
 
 /* ---------------------------------------------------------- think & write */
 .think-en {
